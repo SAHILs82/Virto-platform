@@ -19,6 +19,7 @@
     <PackageReference Include="Azure.Core" Version="1.44.1" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="[8.0.11,9)" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="[8.0.11,9)" />
+    <PackageReference Include="Microsoft.AspNetCore.Cors" Version="2.3.0" />
     <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="[8.0.11,9)" />
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="[8.0.11,9)" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="[8.0.11,9)" />
@@ -27,6 +28,9 @@
     <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="[8.0.11,9)" />
     <PackageReference Include="Microsoft.Azure.AppConfiguration.AspNetCore" Version="[8.0.0,9)" />
     <PackageReference Include="Microsoft.Azure.SignalR" Version="1.28.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
     <PackageReference Include="Microsoft.Extensions.DiagnosticAdapter" Version="3.1.32" />
     <PackageReference Include="Microsoft.Extensions.Logging.AzureAppServices" Version="[8.0.11,9)" />
     <PackageReference Include="Microsoft.Identity.Client" Version="4.73.1" />
@@ -43,7 +47,7 @@
     <PackageReference Include="Swashbuckle.AspNetCore.Filters" Version="8.0.2" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="7.2.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.Newtonsoft" Version="7.2.0" />
-    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="[8.0.1,9)" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="8.0.1" />
     <PackageReference Include="System.Linq.Async" Version="6.0.1" />
     <PackageReference Include="System.Security.Cryptography.Algorithms" Version="4.3.1" />
     <PackageReference Include="VirtoCommerce.BuildWebpack" Version="1.0.0" />
@@ -52,7 +56,7 @@
   <!--Workaround for vulnerable transitive packages-->
   <ItemGroup>
     <PackageReference Include="MessagePack" Version="2.5.192" />
-    <PackageReference Include="System.Text.Json" Version="[8.0.5,9)" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
   </ItemGroup>
 
   <!--Temporary packages to be removed-->

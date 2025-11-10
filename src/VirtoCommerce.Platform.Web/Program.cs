@@ -8,6 +8,9 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using VirtoCommerce.Platform.Core.Common;
 using VirtoCommerce.Platform.Web.Extensions;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Cors.Infrastructure;
 
 namespace VirtoCommerce.Platform.Web
 {
@@ -56,6 +59,25 @@ namespace VirtoCommerce.Platform.Web
             })
             .ConfigureServices((hostingContext, services) =>
             {
+                 services.AddCors(options =>
+                      {
+                          options.AddPolicy("AllowFrontend", builder =>
+                          {
+                              builder.WithOrigins(
+                                  "http://localhost:3000",
+                                  "http://localhost:3001",
+                                  "http://localhost:5001",
+                                  "http://localhost:5002",
+                                  "http://localhost:5003",
+                                  "http://localhost:5004",
+                                  "http://localhost:5005"
+                              )
+                              .AllowAnyHeader()
+                              .AllowAnyMethod()
+                              .AllowCredentials();
+                          });
+                      });
+
                 //Conditionally use the hangFire server for this app instance to have possibility to disable processing background jobs
                 if (hostingContext.Configuration.GetValue("VirtoCommerce:Hangfire:UseHangfireServer", true))
                 {

@@ -79,6 +79,7 @@ using VirtoCommerce.Platform.Web.Security;
 using VirtoCommerce.Platform.Web.Security.Authentication;
 using VirtoCommerce.Platform.Web.Security.Authorization;
 using VirtoCommerce.Platform.Web.Swagger;
+
 using JsonSerializer = Newtonsoft.Json.JsonSerializer;
 using MsTokens = Microsoft.IdentityModel.Tokens;
 
@@ -272,6 +273,7 @@ namespace VirtoCommerce.Platform.Web
                 .AddEntityFrameworkStores<SecurityDbContext>()
                 .AddDefaultTokenProviders()
                 .AddUserValidator<CustomUserValidator>();
+
 
             // Configure Identity to use the same JWT claims as OpenIddict instead
             // of the legacy WS-Federation claims it uses by default (ClaimTypes),
@@ -651,7 +653,7 @@ namespace VirtoCommerce.Platform.Web
             {
                 ContentTypeProvider = fileExtensionContentTypeProvider
             });
-
+            app.UseCors("AllowFrontend");
             app.UseRouting();
             app.UseCookiePolicy();
 
