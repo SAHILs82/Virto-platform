@@ -3,3 +3,5 @@ angular.module('platformWebApp').factory('platformWebApp.developerToolsApi', ['$
         get: { isArray: true },
     });
 }]);
+
+vc -
